@@ -1,83 +1,29 @@
-#  CraftLog
+## 📝 Development Notes
 
-![Swift](https://img.shields.io/badge/Swift-6-orange)
-![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS-blue)
-![SwiftData](https://img.shields.io/badge/SwiftData-Persistence-green)
-![Platform](https://img.shields.io/badge/Platform-iOS-lightgrey)
+### Approach
 
-CraftLog is a simple and elegant iOS application built with **SwiftUI** and **SwiftData** to help users organize and manage their craft projects.
+I built CraftLog using SwiftUI and SwiftData with a focus on clean architecture, responsive layouts, and offline-first local data storage. The app provides two primary screens: a list of leatherworking projects and an add/edit screen where users can create and modify entries. SwiftData is used to persist data locally, ensuring the application remains fully functional without an internet connection.
 
-## 📱 Features
+### ✅ Completed
 
-- ➕ Add new craft projects
-- ✏️ Edit existing projects
-- 🗑️ Delete projects
-- 📋 View all projects in a list
-- 💾 Local data persistence using SwiftData
-- 🎨 Clean SwiftUI interface
-- 📱 Native iOS experience
+- SwiftUI user interface
+- Two-screen workflow (List and Add/Edit)
+- CRUD operations (Create, Read, Update, Delete)
+- Local persistence using SwiftData
+- Empty state for first-time users
+- Responsive layout tested for different iPhone screen sizes
+- Fully functional while offline
 
----
+### ⏳ Not Completed
 
-## 🛠️ Tech Stack
+The following features were not implemented:
 
-- Swift
-- SwiftUI
-- SwiftData
-- MVVM Architecture
+- CloudKit synchronization across devices
+- Last synced indicator
+  
+Because I do not have an active Apple Developer Program membership. CloudKit requires iCloud capabilities, which are only available with a paid Apple Developer account. The application has been built with local persistence using SwiftData, and CloudKit integration can be added once the required developer account is available.
 
----
+### ⚠️ Known Issues
 
-## 📂 Project Structure
-
-```
-CraftLog
-│── Models
-│   └── CraftDataModel.swift
-│
-│── Views
-│   ├── ProjectListView.swift
-│   ├── ProjectRow.swift
-│   ├── AddEditProjectView.swift
-│   └── EmptyStateView.swift
-│
-└── CraftLogApp.swift
-```
-
----
-
-## 🚀 Getting Started
-
-### Requirements
-
-- Xcode 16+
-- iOS 18+
-- macOS Sonoma or later
-
-### Installation
-
-1. Clone the repository
-
-```bash
-git clone https://github.com/kavyakushagra007/CraftLog.git
-```
-
-2. Open the project in Xcode
-
-```bash
-open CraftLog.xcodeproj
-```
-
-3. Build and run the project on the simulator or a physical device.
-
----
-
-## 📚 What I Learned
-
-- Building apps with SwiftUI
-- Using SwiftData for local persistence
-- Managing application state
-- CRUD operations
-- MVVM architecture
-- Navigation and sheet presentation
-
+- Entries are stored locally on the device and do not synchronize across multiple devices.
+- Since CloudKit integration was not available, the app cannot display an accurate "Last Synced" timestamp.
