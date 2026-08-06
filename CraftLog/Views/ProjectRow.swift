@@ -9,17 +9,38 @@ import SwiftUI
 
 struct ProjectRow: View {
     let project: CraftProject
-
+    
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-
-            Text(project.projectName)
-                .font(.headline)
-            Text(project.date, style: .date)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text("\(project.threadLength, specifier: "%.2f") meters")
-                .font(.subheadline)
+            
+            HStack {
+                Image(systemName: "briefcase.fill")
+                    .foregroundStyle(.brown)
+                Text(project.projectName)
+                    .font(.headline)
+                Spacer()
+            }
+            Label {
+                Text(project.date, format: .dateTime.day().month().year())
+            } icon: {
+                Image(systemName: "calendar")
+                    .foregroundStyle(.brown)
+            }
+            Label {
+                Text("\(project.threadLength, specifier: "%.1f") m")
+            } icon: {
+                Image(systemName: "scissors")
+                    .foregroundStyle(.brown)
+            }
+            .font(.subheadline)
+            
+            if !project.notes.isEmpty {
+                Text(project.notes)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            
         }
         .padding(.vertical, 4)
     }
@@ -27,7 +48,6 @@ struct ProjectRow: View {
 
 #Preview {
     ProjectRow(
-        project: CraftProject(projectName: "Wallet",date: .now,threadLength: 2.5,notes: "Black leather"
-        )
+        project: CraftProject(projectName: "Wallet",date: .now,threadLength: 2.5,notes: "Black leather")
     )
 }

@@ -84,7 +84,7 @@ struct AddEditProjectView: View {
     }
 }
 
-//#Preview {
-//    AddEditProjectView(project: <#CraftProject?#>)
-//        .modelContainer(for: CraftProject.self)
-//}
+#Preview {
+    AddEditProjectView(project: nil)
+        .modelContainer(for: CraftProject.self)
+}

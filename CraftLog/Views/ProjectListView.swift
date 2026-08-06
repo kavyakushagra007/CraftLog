@@ -14,6 +14,8 @@ struct ProjectListView: View {
     @Query(sort: \CraftProject.date, order: .reverse) private var projects: [CraftProject]
     @State private var selectedProject: CraftProject?
     @State private var showAddProject = false
+    @State private var showDeleteConfirmation = false
+    @State private var offsetsToDelete: IndexSet?
     
     var body: some View {
         NavigationStack {
@@ -30,7 +32,10 @@ struct ProjectListView: View {
                             }
                             .buttonStyle(.plain)
                         }
-                        .onDelete(perform: deleteProject)
+                        .onDelete{ offsets in
+                            offsetsToDelete = offsets
+                            showDeleteConfirmation = true
+                        }
                     }
                 }
             }
@@ -50,14 +55,27 @@ struct ProjectListView: View {
             .sheet(item: $selectedProject) { project in
                 AddEditProjectView(project: project)
             }
-        }
-    }
-        private func deleteProject(at offsets: IndexSet) {
-            for index in offsets {
-                modelContext.delete(projects[index])
+            .alert("Delete Project?", isPresented: $showDeleteConfirmation) {
+                Button("Cancel", role: .cancel) { }
+                Button("Delete", role: .destructive) {
+                    if let offsets = offsetsToDelete {
+                        deleteProject(at: offsets)
+                    }
+                }
+            } message: {
+                
+                Text("This action cannot be undone.")
             }
         }
     }
+    private func deleteProject(at offsets: IndexSet) {
+        for index in offsets {
+            modelContext.delete(projects[index])
+        }
+        offsetsToDelete = nil
+
+    }
+}
 
 
 #Preview {
