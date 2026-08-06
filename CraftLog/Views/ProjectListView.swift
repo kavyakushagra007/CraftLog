@@ -12,6 +12,7 @@ struct ProjectListView: View {
     
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \CraftProject.date, order: .reverse) private var projects: [CraftProject]
+    @State private var selectedProject: CraftProject?
     @State private var showAddProject = false
     
     var body: some View {
@@ -22,7 +23,12 @@ struct ProjectListView: View {
                 } else {
                     List {
                         ForEach(projects) { project in
-                            ProjectRow(project: project)
+                            Button {
+                                selectedProject = project
+                            } label: {
+                                ProjectRow(project: project)
+                            }
+                            .buttonStyle(.plain)
                         }
                         .onDelete(perform: deleteProject)
                     }
@@ -39,7 +45,10 @@ struct ProjectListView: View {
                 }
             }
             .sheet(isPresented: $showAddProject) {
-                AddEditProjectView()
+                AddEditProjectView(project: nil)
+            }
+            .sheet(item: $selectedProject) { project in
+                AddEditProjectView(project: project)
             }
         }
     }
