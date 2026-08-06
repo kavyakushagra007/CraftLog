@@ -9,7 +9,9 @@ import SwiftUI
 import SwiftData
 
 struct AddEditProjectView: View {
-
+    
+    let project: CraftProject?
+    
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
@@ -38,7 +40,7 @@ struct AddEditProjectView: View {
                     TextField("Notes", text: $notes,axis: .vertical)
                 }
             }
-            .navigationTitle("New Project")
+            .navigationTitle(project == nil ? "New Project" : "Edit Project")
             .navigationBarTitleDisplayMode(.inline)
 
             .toolbar {
@@ -49,23 +51,40 @@ struct AddEditProjectView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Save") {
+                        if let project {
+                            project.projectName = projectName
+                            project.date = date
+                            project.threadLength = Double(threadLength)!
+                            project.notes = notes
 
-                        let project = CraftProject(
-                            projectName: projectName,
-                            date: date,
-                            threadLength: Double(threadLength)!,
-                            notes: notes)
-                        modelContext.insert(project)
+                        } else {
+                            let newProject = CraftProject(
+                                projectName: projectName,
+                                date: date,
+                                threadLength: Double(threadLength)!,
+                                notes: notes)
+                            modelContext.insert(newProject)
+                        }
                         dismiss()
                     }
                     .disabled(!isFormValid)
                 }
             }
+            .onAppear {
+
+                guard let project else { return }
+
+                projectName = project.projectName
+                date = project.date
+                threadLength = String(project.threadLength)
+                notes = project.notes
+
+            }
         }
     }
 }
 
-#Preview {
-    AddEditProjectView()
-        .modelContainer(for: CraftProject.self)
-}
+//#Preview {
+//    AddEditProjectView(project: <#CraftProject?#>)
+//        .modelContainer(for: CraftProject.self)
+//}
