@@ -17,3 +17,4 @@ struct CraftLogApp: App {
         .modelContainer(for: CraftProject.self)
     }
 }
+ 
